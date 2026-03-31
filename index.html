@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DNL Anglais – Évaluation CSVCPTH</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Epilogue:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ef;
+  --surface:#ffffff;
+  --card:#fdfcfa;
+  --border:#e2ddd6;
+  --accent:#c84b2f;
+  --accent2:#2a5f8f;
+  --accent3:#2e7d52;
+  --text:#1a1612;
+  --muted:#7a7167;
+  --success:#2e7d52;
+  --error:#c84b2f;
+  --warn:#b07a20;
+  --yellow:#f5c842;
+  --shadow:0 2px 12px rgba(0,0,0,0.08);
+  --shadow-lg:0 8px 40px rgba(0,0,0,0.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Epilogue',sans-serif;font-size:15px;line-height:1.65;min-height:100vh}
+
+/* ── SPLASH / LOGIN ── */
+#splash{position:fixed;inset:0;background:var(--text);display:flex;align-items:center;justify-content:center;z-index:999;flex-direction:column;gap:0}
+.splash-inner{background:var(--surface);border-radius:16px;padding:2.5rem 2.5rem 2rem;max-width:440px;width:90%;box-shadow:var(--shadow-lg)}
+.splash-badge{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--accent);text-transform:uppercase;letter-spacing:0.14em;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem}
+.splash-badge::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.splash-title{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;line-height:1.1;margin-bottom:0.3rem}
+.splash-sub{font-size:0.85rem;color:var(--muted);margin-bottom:1.8rem}
+.field-label{font-size:0.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.35rem}
+.field-input{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;font-family:'Epilogue',sans-serif;font-size:0.95rem;padding:0.65rem 1rem;outline:none;color:var(--text);transition:border-color 0.2s;margin-bottom:1rem}
+.field-input:focus{border-color:var(--accent2)}
+.start-btn{width:100%;background:var(--accent);color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;padding:0.8rem;border:none;border-radius:8px;cursor:pointer;transition:all 0.2s;letter-spacing:0.03em}
+.start-btn:hover{background:#a53a22;transform:translateY(-1px)}
+.disclaimer{font-size:0.72rem;color:var(--muted);text-align:center;margin-top:0.8rem}
+
+/* ── HEADER ── */
+header{background:var(--text);color:#fff;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;position:sticky;top:0;z-index:100}
+.header-left{display:flex;flex-direction:column}
+.header-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;letter-spacing:0.04em}
+.header-sub{font-size:0.72rem;color:rgba(255,255,255,0.55);font-family:'JetBrains Mono',monospace;letter-spacing:0.08em}
+.header-student{font-family:'JetBrains Mono',monospace;font-size:0.8rem;background:rgba(255,255,255,0.1);padding:0.3rem 0.8rem;border-radius:4px;color:rgba(255,255,255,0.85)}
+.header-score{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--yellow)}
+
+/* ── PROGRESS BAR ── */
+.global-bar{height:4px;background:var(--border)}
+.global-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 0.5s ease}
+
+/* ── MAIN ── */
+main{max-width:820px;margin:0 auto;padding:1.5rem 1rem 4rem}
+
+/* ── ACTIVITY CARD ── */
+.activity{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;margin-bottom:1.5rem;overflow:hidden;box-shadow:var(--shadow)}
+.act-header{padding:1rem 1.4rem;background:var(--card);border-bottom:1.5px solid var(--border);display:flex;align-items:center;gap:1rem}
+.act-number{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--accent);line-height:1;min-width:40px}
+.act-meta{flex:1}
+.act-title{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700}
+.act-type{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-top:0.1rem}
+.act-pts{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--accent2);white-space:nowrap}
+.act-pts span{font-size:0.7rem;font-weight:400;color:var(--muted);font-family:'Epilogue',sans-serif}
+.act-body{padding:1.4rem}
+.act-instruction{font-size:0.82rem;color:var(--muted);font-style:italic;margin-bottom:1.1rem;padding:0.6rem 1rem;background:rgba(42,95,143,0.06);border-left:3px solid var(--accent2);border-radius:0 6px 6px 0}
+.act-result{padding:0.8rem 1.4rem 1rem;border-top:1px dashed var(--border);display:none}
+.act-result.show{display:block}
+.result-row{display:flex;align-items:center;justify-content:space-between;font-size:0.85rem}
+.result-score{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem}
+.result-score.perfect{color:var(--success)}
+.result-score.partial{color:var(--warn)}
+.result-score.zero{color:var(--error)}
+
+/* ── QCM ── */
+.qcm-question{font-weight:600;margin-bottom:0.7rem;font-size:0.92rem}
+.qcm-context{font-size:0.82rem;color:var(--muted);font-style:italic;margin-bottom:0.8rem;padding:0.5rem 0.8rem;background:var(--bg);border-radius:6px}
+.options{display:flex;flex-direction:column;gap:0.45rem;margin-bottom:1rem}
+.opt{background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 1rem;cursor:pointer;font-size:0.88rem;transition:all 0.18s;display:flex;align-items:center;gap:0.7rem}
+.opt:hover{border-color:var(--accent2);background:rgba(42,95,143,0.05)}
+.opt.selected{border-color:var(--accent2);background:rgba(42,95,143,0.08)}
+.opt.correct{border-color:var(--success)!important;background:rgba(46,125,82,0.1)!important;color:var(--success)!important;font-weight:600}
+.opt.wrong{border-color:var(--error)!important;background:rgba(200,75,47,0.08)!important;color:var(--error)!important}
+.opt-letter{font-family:'Syne',sans-serif;font-weight:800;font-size:0.78rem;width:22px;height:22px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.18s}
+.opt.selected .opt-letter{background:var(--accent2);color:#fff}
+.opt.correct .opt-letter{background:var(--success);color:#fff}
+.opt.wrong .opt-letter{background:var(--error);color:#fff}
+
+/* ── BLANKS ── */
+.blank-sentence{font-size:0.95rem;line-height:2.6;margin-bottom:1rem}
+.blank-inp{background:var(--bg);border:none;border-bottom:2px solid var(--accent);font-family:'Epilogue',sans-serif;font-size:0.92rem;color:var(--text);padding:0.1rem 0.5rem;width:130px;text-align:center;outline:none;transition:border-color 0.2s}
+.blank-inp:focus{border-bottom-color:var(--accent2)}
+.blank-inp.correct{border-bottom-color:var(--success);color:var(--success);font-weight:700}
+.blank-inp.wrong{border-bottom-color:var(--error);color:var(--error)}
+
+/* ── MATCHING ── */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-bottom:1rem}
+.match-col{display:flex;flex-direction:column;gap:0.45rem}
+.match-item{background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:0.55rem 0.9rem;font-size:0.86rem;cursor:pointer;transition:all 0.18s;user-select:none}
+.match-item:hover{border-color:var(--accent2)}
+.match-item.selected{border-color:var(--accent);background:rgba(200,75,47,0.08);font-weight:600}
+.match-item.matched{border-color:var(--success);background:rgba(46,125,82,0.08);color:var(--success);cursor:default;font-weight:600}
+.match-item.wrong-flash{border-color:var(--error);background:rgba(200,75,47,0.08)}
+.match-col-label{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.3rem}
+
+/* ── ORDERING ── */
+.order-list{display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1rem}
+.order-item{background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 1rem;font-size:0.86rem;cursor:grab;display:flex;align-items:center;gap:0.7rem;transition:all 0.2s}
+.order-item:hover{border-color:var(--accent2);box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.order-item.dragging{opacity:0.4}
+.order-handle{color:var(--border);font-size:1rem}
+.order-idx{font-family:'Syne',sans-serif;font-weight:800;font-size:0.8rem;color:var(--muted);min-width:20px}
+
+/* ── DIALOGUE COMPLETION ── */
+.dialogue-card{background:var(--bg);border-radius:10px;padding:1.2rem;margin-bottom:1rem}
+.d-bubble{display:flex;gap:0.7rem;margin-bottom:0.9rem;align-items:flex-start}
+.d-bubble.advisor{flex-direction:row-reverse}
+.d-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0}
+.d-bubble.customer .d-avatar{background:#fce8e4;border:1.5px solid #e8b4aa}
+.d-bubble.advisor .d-avatar{background:#e4eef7;border:1.5px solid #aac4dc}
+.d-text{max-width:78%;font-size:0.86rem;line-height:1.55;padding:0.6rem 0.9rem;border-radius:10px}
+.d-bubble.customer .d-text{background:#fff;border:1px solid #eaddd7;border-radius:3px 10px 10px 10px}
+.d-bubble.advisor .d-text{background:#fff;border:1px solid #d7e6f5;border-radius:10px 3px 10px 10px;text-align:right}
+.d-who{font-size:0.65rem;font-family:'JetBrains Mono',monospace;color:var(--muted);margin-bottom:0.2rem}
+.d-bubble.advisor .d-who{text-align:right}
+
+/* ── PRICE EXERCISE ── */
+.price-scenario{background:linear-gradient(135deg,#f5f0ea,#eef4f9);border:1.5px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin-bottom:1rem}
+.price-tag{display:inline-block;font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--accent);background:var(--yellow);padding:0.2rem 0.8rem;border-radius:6px;margin:0.4rem 0}
+.price-question{font-size:0.9rem;font-weight:600;margin-top:0.6rem;margin-bottom:0.5rem}
+
+/* ── LISTENING COMP (text-based) ── */
+.transcript-box{background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin-bottom:1rem;font-size:0.88rem;line-height:1.8;font-style:italic;color:var(--muted)}
+.transcript-box strong{color:var(--text);font-style:normal}
+
+/* ── SUBMIT ── */
+.submit-zone{text-align:center;padding:2rem 1rem}
+.submit-btn{background:var(--accent);color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;padding:1rem 2.5rem;border:none;border-radius:10px;cursor:pointer;transition:all 0.2s;letter-spacing:0.04em;box-shadow:0 4px 20px rgba(200,75,47,0.3)}
+.submit-btn:hover{background:#a53a22;transform:translateY(-2px);box-shadow:0 8px 28px rgba(200,75,47,0.35)}
+.submit-btn:disabled{background:var(--muted);cursor:not-allowed;box-shadow:none;transform:none}
+
+/* ── RESULTS PANEL ── */
+#results-panel{display:none;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;margin:1.5rem 0;box-shadow:var(--shadow-lg);overflow:hidden}
+.res-header{background:var(--text);color:#fff;padding:1.5rem 1.8rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.res-name{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800}
+.res-grade{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:var(--yellow);line-height:1}
+.res-grade-label{font-size:0.72rem;color:rgba(255,255,255,0.5);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.1em}
+.res-body{padding:1.5rem 1.8rem}
+.res-mention{display:inline-block;padding:0.3rem 1rem;border-radius:999px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;margin-bottom:1.2rem}
+.res-mention.TB{background:rgba(46,125,82,0.12);color:var(--success)}
+.res-mention.B{background:rgba(42,95,143,0.12);color:var(--accent2)}
+.res-mention.AB{background:rgba(176,122,32,0.12);color:var(--warn)}
+.res-mention.P{background:rgba(200,75,47,0.12);color:var(--error)}
+.detail-table{width:100%;border-collapse:collapse;font-size:0.83rem;margin-bottom:1.2rem}
+.detail-table th{text-align:left;padding:0.5rem 0.8rem;background:var(--bg);font-family:'JetBrains Mono',monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted)}
+.detail-table td{padding:0.55rem 0.8rem;border-top:1px solid var(--border)}
+.detail-table tr:hover td{background:var(--bg)}
+.pill{display:inline-block;font-family:'Syne',sans-serif;font-weight:700;font-size:0.78rem;padding:0.15rem 0.6rem;border-radius:4px}
+.pill.ok{background:rgba(46,125,82,0.12);color:var(--success)}
+.pill.mid{background:rgba(176,122,32,0.1);color:var(--warn)}
+.pill.ko{background:rgba(200,75,47,0.1);color:var(--error)}
+
+/* ── TEACHER EXPORT ── */
+.teacher-btn{background:var(--accent2);color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;padding:0.6rem 1.3rem;border:none;border-radius:7px;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:0.5rem}
+.teacher-btn:hover{background:#1e4a70}
+.copy-btn{background:transparent;border:1.5px solid var(--accent2);color:var(--accent2);font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;padding:0.6rem 1.3rem;border-radius:7px;cursor:pointer;transition:all 0.2s}
+.copy-btn:hover{background:rgba(42,95,143,0.08)}
+
+/* ── MISC ── */
+.btn-check{background:var(--accent);color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;padding:0.5rem 1.2rem;border:none;border-radius:7px;cursor:pointer;transition:all 0.2s;margin-top:0.6rem}
+.btn-check:hover{background:#a53a22}
+.btn-check:disabled{background:var(--border);color:var(--muted);cursor:not-allowed}
+.feedback-inline{font-size:0.8rem;margin-top:0.5rem;padding:0.45rem 0.8rem;border-radius:6px;font-weight:600}
+.feedback-inline.ok{background:rgba(46,125,82,0.1);color:var(--success)}
+.feedback-inline.ko{background:rgba(200,75,47,0.08);color:var(--error)}
+.divider{border:none;border-top:1px dashed var(--border);margin:1rem 0}
+.qnum{font-family:'Syne',sans-serif;font-weight:800;font-size:0.75rem;color:var(--accent);margin-bottom:0.35rem}
+.answered-badge{display:inline-block;font-size:0.7rem;font-family:'JetBrains Mono',monospace;color:var(--success);margin-left:0.5rem}
+@media(max-width:560px){
+  .match-grid{grid-template-columns:1fr}
+  .splash-inner{padding:1.8rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ SPLASH SCREEN ══ -->
+<div id="splash">
+  <div class="splash-inner">
+    <div class="splash-badge">CSVCPTH · DNL Anglais · Lycée Professionnel François de Mahy</div>
+    <div class="splash-title">English Assessment<br>Home Improvement</div>
+    <div class="splash-sub">Évaluation interactive — 10 activités · 20 points</div>
+    <div class="field-label">Prénom et Nom</div>
+    <input class="field-input" id="inp-name" placeholder="ex. Marie Dupont" autocomplete="name">
+    <div class="field-label">Classe</div>
+    <input class="field-input" id="inp-class" placeholder="ex. CS VCPTH 2025" autocomplete="off">
+    <button class="start-btn" onclick="startEval()">Commencer l'évaluation →</button>
+    <div class="disclaimer">Tes réponses sont notées automatiquement. Bonne chance !</div>
+  </div>
+</div>
+
+<!-- ══ HEADER ══ -->
+<header id="main-header" style="display:none">
+  <div class="header-left">
+    <div class="header-title">DNL English Assessment · CSVCPTH</div>
+    <div class="header-sub">Lycée François de Mahy · Le Tampon</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+    <div class="header-student" id="hd-student">—</div>
+    <div>
+      <div class="header-score" id="hd-score">0 / 20</div>
+    </div>
+  </div>
+</header>
+<div class="global-bar"><div class="global-fill" id="global-fill" style="width:0%"></div></div>
+
+<main id="main-content" style="display:none">
+
+<!-- ════════════════════════════════════════
+     ACTIVITY 1 – VOCABULARY MATCHING
+════════════════════════════════════════ -->
+<div class="activity" id="act1">
+  <div class="act-header">
+    <div class="act-number">01</div>
+    <div class="act-meta">
+      <div class="act-title">Vocabulary Matching — Tools &amp; Products</div>
+      <div class="act-type">🔧 DIY &amp; Technical Vocabulary</div>
+    </div>
+    <div class="act-pts">2 <span>pts</span></div>
+  </div>
+  <div class="act-body">
+    <div class="act-instruction">Match each English word (left) with its French translation (right). Click one item on each side to make a pair.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:1rem">
+      <div>
+        <div class="match-col-label">🇬🇧 English</div>
+        <div class="match-col" id="match1-en"></div>
+      </div>
+      <div>
+        <div class="match-col-label">🇫🇷 Français</div>
+        <div class="match-col" id="match1-fr"></div>
+      </div>
+    </div>
+    <button class="btn-check" onclick="checkMatch(1)" id="chk-match1">Check ✓</button>
+    <div class="feedback-inline" id="fb-match1" style="display:none"></div>
+  </div>
+  <div class="act-result" id="res-act1">
+    <div class="result-row">
+      <span style="font-size:0.82rem;color:var(--muted)">Activity 1 · Vocabulary Matching</span>
+      <div class="result-score" id="score-act1-display">–</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ACTIVITY 2 – READING COMPREHENSION
+════════════════════════════════════════ -->
+<div class="activity" id="act2">
+  <div class="act-header">
+    <div class="act-number">02</div>
+    <div class="act-meta">
+      <div class="act-title">Reading Comprehension — In-Store Dialogue</div>
+      <div class="act-type">📖 Comprehension</div>
+    </div>
+    <div class="act-pts">2 <span>pts</span></div>
+  </div>
+  <div class="act-body">
+    <div class="act-instruction">Read the dialogue below, then answer the questions by selecting the correct answer.</div>
+    <div class="transcript-box">
+      <strong>Customer:</strong> "Hello, I'm looking for tiles for my bathroom. It's about 7 square metres."<br>
+      <strong>Advisor:</strong> "Of course! For a bathroom, I recommend porcelain tiles — they are waterproof and slip-resistant. Do you have a colour in mind?"<br>
+      <strong>Customer:</strong> "Something light, maybe white or beige. What about the grout?"<br>
+      <strong>Advisor:</strong> "I suggest this epoxy grout — it is resistant to mould and very easy to clean. And remember, for 7m², you should buy about 7.7m² of tiles to allow for cuts."<br>
+      <strong>Customer:</strong> "How much does it cost altogether?"<br>
+      <strong>Advisor:</strong> "The tiles are €18 per m², and the grout is €12 a bag. I can calculate the total for you."
+    </div>
+    <div class="qnum">Question 1</div>
+    <div class="qcm-question">What type of tiles does the advisor recommend?</div>
+    <div class="options" id="a2q1"></div>
+    <div class="qnum">Question 2</div>
+    <div class="qcm-question">Why does the advisor suggest buying 7.7m² for a 7m² bathroom?</div>
+    <div class="options" id="a2q2"></div>
+    <button class="btn-check" onclick="checkA2()" id="chk-a2">Check ✓</button>
+    <div class="feedback-inline" id="fb-a2" style="display:none"></div>
+  </div>
+  <div class="act-result" id="res-act2">
+    <div class="result-row">
+      <span style="font-size:0.82rem;color:var(--muted)">Activity 2 · Reading Comprehension</span>
+      <div class="result-score" id="score-act2-display">–</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ACTIVITY 3 – FILL IN THE BLANKS (DIY)
+════════════════════════════════════════ -->
+<div class="activity" id="act3">
+  <div class="act-header">
+    <div class="act-number">03</div>
+    <div class="act-meta">
+      <div class="act-title">Fill in the Blanks — DIY Instructions</div>
+      <div class="act-type">🔨 DIY &amp; Technical Knowledge</div>
+    </div>
+    <div class="act-pts">2 <span>pts</span></div>
+  </div>
+  <div class="act-body">
+    <div class="act-instruction">Complete each sentence with the correct word from your knowledge. Words needed: <strong>primer, grout, spirit level, stopcock, adhesive, masking tape</strong>.</div>
+    <div class="blank-sentence">1. Before painting on a dark wall, always apply a <input class="blank-inp" id="b3-1" placeholder="?"> first.</div>
+    <div class="blank-sentence">2. Use a <input class="blank-inp" id="b3-2" placeholder="?"> to make sure the shelf is perfectly horizontal.</div>
+    <div class="blank-sentence">3. Spread the tile <input class="blank-inp" id="b3-3" placeholder="?"> evenly on the floor with a notched trowel.</div>
+    <div class="blank-sentence">4. Always shut off the <input class="blank-inp" id="b3-4" placeholder="?"> before replacing a tap.</div>
+    <button class="btn-check" onclick="checkA3()" id="chk-a3">Check ✓</button>
+    <div class="feedback-inline" id="fb-a3" style="display:none"></div>
+  </div>
+  <div class="act-result" id="res-act3">
+    <div class="result-row">
+      <span style="font-size:0.82rem;color:var(--muted)">Activity 3 · Fill in the Blanks</span>
+      <div class="result-score" id="score-act3-display">–</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ACTIVITY 4 – CUSTOMER RESPONSE (QCM)
+════════════════════════════════════════ -->
+<div class="activity" id="act4">
+  <div class="act-header">
+    <div class="act-number">04</div>
+    <div class="act-meta">
+      <div class="act-title">Responding to a Customer — Best Answer</div>
+      <div class="act-type">🤝 Customer Advisory</div>
+    </div>
+    <div class="act-pts">2 <span>pts</span></div>
+  </div>
+  <div class="act-body">
+    <div class="act-instruction">A customer speaks to you. Choose the best response as a sales advisor in each situation.</div>
+
+    <div class="qnum">Situation 1</div>
+    <div class="qcm-context">👤 "I want to paint my living room but I'm not sure which finish to choose."</div>
+    <div class="options" id="a4q1"></div>
+    <div class="divider"></div>
+    <div class="qnum">Situation 2</div>
+    <div class="qcm-context">👤 "I have no idea how many tiles I need. My kitchen is 9 square metres."</div>
+    <div class="options" id="a4q2"></div>
+
+    <button class="btn-check" onclick="checkA4()" id="chk-a4">Check ✓</button>
+    <div class="feedback-inline" id="fb-a4" style="display:none"></div>
+  </div>
+  <div class="act-result" id="res-act4">
+    <div class="result-row">
+      <span style="font-size:0.82rem;color:var(--muted)">Activity 4 · Customer Response</span>
+      <div class="result-score" id="score-act4-display">–</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ACTIVITY 5 – STORE ORIENTATION
+════════════════════════════════════════ -->
+<div class="activity" id="act5">
+  <div class="act-header">
+    <div class="act-number">05</div>
+    <div class="act-meta">
+      <div class="act-title">Orienting a Customer in the Store</div>
+      <div class="act-type">🗺️ Store Navigation &amp; Directions</div>
+    </div>
+    <div class="act-pts">2 <span>pts</span></div>
+  </div>
+  <div class="act-body">
+    <div class="act-instruction">Select the correct expression to direct or guide a customer to the right place in the store.</div>
+    <div class="qnum">Question 1</div>
+    <div class="qcm-question">A customer asks: "Where can I find the paint section?"</div>
+    <div class="options" id="a5q1"></div>
+    <div class="divider"></div>
+    <div class="qnum">Question 2</div>
+    <div class="qcm-question">A customer says: "I'm looking for waterproof sealant for my shower." You say:</div>
+    <div class="options" id="a5q2"></div>
+    <button class="btn-check" onclick="checkA5()" id="chk-a5">Check ✓</button>
+    <div class="feedback-inline" id="fb-a5" style="display:none"></div>
+  </div>
+  <div class="act-result" id="res-act5">
+    <div class="result-row">
+      <span style="font-size:0.82rem;color:var(--muted)">Activity 5 · Store Orientation</span>
+      <div class="result-score" id="score-act5-display">–</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ACTIVITY 6 – PRICE ANNOUNCEMENT
+════════════════════════════════════════ -->
+<div class="activity" id="act6">
+  <div class="act-header">
+    <div class="act-number">06</div>
+    <div class="act-meta">
+      <div class="act-title">Price Announcement &amp; Calculation</div>
+      <div class="act-type">💶 Announcing Prices in English</div>
+    </div>
+    <div class="act-pts">2 <span>pts</span></div>
+  </div>
+  <div class="act-body">
+    <div class="act-instruction">Choose the correct way to announce or explain a price to a customer in English.</div>
+    <div class="price-scenario">
+      <div style="font-size:0.82rem;color:var(--muted)">The customer asks about the price of floor tiles.</div>
+      <div class="price-tag">€ 24.90 / m²</div>
+      <div class="price-question">How do you say this price correctly to the customer?</div>
+    </div>
+    <div class="options" id="a6q1"></div>
+    <div class="divider"></div>
+    <div class="qnum">Question 2</div>
+    <div class="qcm-question">A customer asks: "Is there a discount if I buy more than 20m²?" The best answer is:</div>
+    <div class="options" id="a6q2"></div>
+    <button class="btn-check" onclick="checkA6()" id="chk-a6">Check ✓</button>
+    <div class="feedback-inline" id="fb-a6" style="display:none"></div>
+  </div>
+  <div class="act-result" id="res-act6">
+    <div class="result-row">
+      <span style="font-size:0.82rem;color:var(--muted)">Activity 6 · Price Announcement</span>
+      <div class="result-score" id="score-act6-display">–</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ACTIVITY 7 – DIY SEQUENCE ORDERING
+════════════════════════════════════════ -->
+<div class="activity" id="act7">
+  <div class="act-header">
+    <div class="act-number">07</div>
+    <div class="act-meta">
+      <div class="act-title">DIY Step Ordering — Tiling a Floor</div>
+      <div class="act-type">🔧 DIY Process Knowledge</div>
+    </div>
+    <div class="act-pts">2 <span>pts</span></div>
+  </div>
+  <div class="act-body">
+    <div class="act-instruction">Put the steps of floor tiling in the correct order by clicking the arrows or dragging. Step 1 = first action.</div>
+    <div class="order-list" id="order-list-7"></div>
+    <button class="btn-check" onclick="checkA7()" id="chk-a7">Check ✓</button>
+    <div class="feedback-inline" id="fb-a7" style="display:none"></div>
+  </div>
+  <div class="act-result" id="res-act7">
+    <div class="result-row">
+      <span style="font-size:0.82rem;color:var(--muted)">Activity 7 · DIY Ordering</span>
+      <div class="result-score" id="score-act7-display">–</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ACTIVITY 8 – DIALOGUE COMPLETION
+════════════════════════════════════════ -->
+<div class="activity" id="act8">
+  <div class="act-header">
+    <div class="act-number">08</div>
+    <div class="act-meta">
+      <div class="act-title">Complete the Sales Dialogue</div>
+      <div class="act-type">💬 Dialogue &amp; Oral Expression</div>
+    </div>
+    <div class="act-pts">2 <span>pts</span></div>
+  </div>
+  <div class="act-body">
+    <div class="act-instruction">Choose the correct advisor response to complete this sales dialogue naturally.</div>
+    <div class="dialogue-card">
+      <div class="d-bubble customer">
+        <div class="d-avatar">👤</div>
+        <div>
+          <div class="d-who">Customer</div>
+          <div class="d-text">"Hi, I need to repaint my bedroom. The walls are currently dark green."</div>
+        </div>
+      </div>
+      <div class="d-bubble advisor">
+        <div class="d-avatar">🏪</div>
+        <div>
+          <div class="d-who">You (Advisor) — choose below</div>
+          <div class="d-text" id="dlg8-slot" style="background:#f7f0ea;border-style:dashed;color:var(--muted);font-style:italic">Your answer will appear here...</div>
+        </div>
+      </div>
+      <div class="d-bubble customer">
+        <div class="d-avatar">👤</div>
+        <div>
+          <div class="d-who">Customer</div>
+          <div class="d-text">"I'd like a light grey. How many coats will I need?"</div>
+        </div>
+      </div>
+      <div class="d-bubble advisor">
+        <div class="d-avatar">🏪</div>
+        <div>
+          <div class="d-who">You (Advisor) — choose below</div>
+          <div class="d-text" id="dlg8-slot2" style="background:#f7f0ea;border-style:dashed;color:var(--muted);font-style:italic">Your answer will appear here...</div>
+        </div>
+      </div>
+    </div>
+    <div class="qnum">Response A (first advisor turn)</div>
+    <div class="options" id="a8q1"></div>
+    <div class="qnum" style="margin-top:0.8rem">Response B (second advisor turn)</div>
+    <div class="options" id="a8q2"></div>
+    <button class="btn-check" onclick="checkA8()" id="chk-a8">Check ✓</button>
+    <div class="feedback-inline" id="fb-a8" style="display:none"></div>
+  </div>
+  <div class="act-result" id="res-act8">
+    <div class="result-row">
+      <span style="font-size:0.82rem;color:var(--muted)">Activity 8 · Dialogue Completion</span>
+      <div class="result-score" id="score-act8-display">–</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ACTIVITY 9 – TRUE / FALSE COMPREHENSION
+════════════════════════════════════════ -->
+<div class="activity" id="act9">
+  <div class="act-header">
+    <div class="act-number">09</div>
+    <div class="act-meta">
+      <div class="act-title">True or False — Technical Statements</div>
+      <div class="act-type">📖 Comprehension &amp; Technical Knowledge</div>
+    </div>
+    <div class="act-pts">2 <span>pts</span></div>
+  </div>
+  <div class="act-body">
+    <div class="act-instruction">Read each statement. Decide if it is TRUE ✅ or FALSE ❌ for a professional advisor in a home improvement store.</div>
+    <div id="tf-container"></div>
+    <button class="btn-check" onclick="checkA9()" id="chk-a9">Check ✓</button>
+    <div class="feedback-inline" id="fb-a9" style="display:none"></div>
+  </div>
+  <div class="act-result" id="res-act9">
+    <div class="result-row">
+      <span style="font-size:0.82rem;color:var(--muted)">Activity 9 · True or False</span>
+      <div class="result-score" id="score-act9-display">–</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ACTIVITY 10 – FULL SALES SCENARIO
+════════════════════════════════════════ -->
+<div class="activity" id="act10">
+  <div class="act-header">
+    <div class="act-number">10</div>
+    <div class="act-meta">
+      <div class="act-title">Full Sales Scenario — End-to-End Customer Interaction</div>
+      <div class="act-type">🎭 Complete Sales Interaction</div>
+    </div>
+    <div class="act-pts">2 <span>pts</span></div>
+  </div>
+  <div class="act-body">
+    <div class="act-instruction">Read the full customer situation and answer both questions. Apply your knowledge of sales techniques, vocabulary, and pricing.</div>
+    <div class="price-scenario" style="background:linear-gradient(135deg,#eef4f9,#f0f9f4)">
+      <div style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem">📋 Customer situation</div>
+      <p style="font-size:0.88rem">A customer comes in. They want to retile their bathroom (5m²) and repaint it. They have a budget of €300. They mention they have two young children and want safe, easy-to-clean products. They don't know where the plumbing section is.</p>
+    </div>
+    <div class="qnum">Question 1 — Which products should you recommend first? (choose the best set)</div>
+    <div class="options" id="a10q1"></div>
+    <div class="divider"></div>
+    <div class="qnum">Question 2 — What is the MOST professional way to close this sale?</div>
+    <div class="options" id="a10q2"></div>
+    <button class="btn-check" onclick="checkA10()" id="chk-a10">Check ✓</button>
+    <div class="feedback-inline" id="fb-a10" style="display:none"></div>
+  </div>
+  <div class="act-result" id="res-act10">
+    <div class="result-row">
+      <span style="font-size:0.82rem;color:var(--muted)">Activity 10 · Full Scenario</span>
+      <div class="result-score" id="score-act10-display">–</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SUBMIT ══ -->
+<div class="submit-zone">
+  <button class="submit-btn" id="submit-btn" onclick="finalSubmit()">📊 Soumettre &amp; voir ma note</button>
+  <div style="font-size:0.78rem;color:var(--muted);margin-top:0.6rem">Assure-toi d'avoir répondu à toutes les activités avant de soumettre.</div>
+</div>
+
+<!-- ══ RESULTS PANEL ══ -->
+<div id="results-panel">
+  <div class="res-header">
+    <div>
+      <div style="font-size:0.7rem;color:rgba(255,255,255,0.45);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.1em">Résultat final</div>
+      <div class="res-name" id="res-name">—</div>
+      <div style="font-size:0.8rem;color:rgba(255,255,255,0.5)" id="res-class">—</div>
+    </div>
+    <div style="text-align:right">
+      <div class="res-grade" id="res-grade">—</div>
+      <div class="res-grade-label">points / 20</div>
+    </div>
+  </div>
+  <div class="res-body">
+    <div class="res-mention" id="res-mention">—</div>
+    <table class="detail-table">
+      <thead>
+        <tr>
+          <th>Activité</th>
+          <th>Compétence</th>
+          <th>Score</th>
+          <th>Résultat</th>
+        </tr>
+      </thead>
+      <tbody id="res-tbody"></tbody>
+    </table>
+    <div style="display:flex;gap:0.7rem;flex-wrap:wrap;margin-top:1rem">
+      <button class="teacher-btn" onclick="exportCSV()">⬇ Exporter CSV (prof)</button>
+      <button class="copy-btn" onclick="copyResult()">📋 Copier résumé</button>
+    </div>
+    <div id="copy-confirm" style="font-size:0.75rem;color:var(--success);margin-top:0.4rem;display:none">✅ Copié dans le presse-papiers !</div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════
+
+let studentName = '', studentClass = '';
+const scores = {}; // act1..act10 => {got, max}
+
+// ACT1 – Matching
+const match1Data = [
+  {en:"Grout", fr:"Joint de carrelage"},
+  {en:"Primer", fr:"Sous-couche / apprêt"},
+  {en:"Trowel", fr:"Truelle crantée"},
+  {en:"Sealant", fr:"Mastic d'étanchéité"},
+  {en:"Spirit level", fr:"Niveau à bulle"},
+  {en:"Tile cutter", fr:"Coupe-carrelage"},
+];
+let match1Sel = {en:null, fr:null};
+let match1Done = {};
+
+// ACT2 – Reading Comprehension
+const a2q1opts = [
+  {t:"Ceramic wall tiles", c:false},
+  {t:"Porcelain floor tiles (waterproof + slip-resistant)", c:true},
+  {t:"Glass mosaic tiles", c:false},
+  {t:"Vinyl flooring", c:false},
+];
+const a2q2opts = [
+  {t:"Because the advisor made a calculation error.", c:false},
+  {t:"To allow for cuts and waste during installation.", c:true},
+  {t:"Because porcelain tiles are sold in large packs.", c:false},
+  {t:"Because the price is lower if you buy more.", c:false},
+];
+let a2sel = {q1:null, q2:null};
+
+// ACT3 – Fill blanks
+const a3answers = {
+  'b3-1':'primer',
+  'b3-2':'spirit level',
+  'b3-3':'adhesive',
+  'b3-4':'stopcock',
+};
+
+// ACT4 – Customer response
+const a4q1opts = [
+  {t:"Buy the cheapest one.", c:false, fb:"Mauvais conseil — tu dois qualifier le besoin."},
+  {t:"It depends on your room. For a living room with children, I suggest a washable satin or matte paint.", c:true, fb:"Parfait ! Tu adaptes le conseil au profil client."},
+  {t:"We have many options, go and look in aisle 3.", c:false, fb:"Trop impersonnel — le vendeur doit accompagner."},
+  {t:"Gloss is always the best finish.", c:false, fb:"Faux — le brillant n'est pas adapté à tous les cas."},
+];
+const a4q2opts = [
+  {t:"Buy 9m² of tiles.", c:false, fb:"Tu oublies la marge de 10% pour les chutes !"},
+  {t:"You need around 10m² — always add 10% for cuts.", c:true, fb:"Excellent ! C'est le calcul standard professionnel."},
+  {t:"I don't know, it depends.", c:false, fb:"Un vendeur conseil doit savoir calculer."},
+  {t:"Buy 15m² to be safe.", c:false, fb:"C'est trop — 10% de marge suffit."},
+];
+let a4sel = {q1:null, q2:null};
+
+// ACT5 – Store orientation
+const a5q1opts = [
+  {t:"It's somewhere over there.", c:false},
+  {t:"The paint section is in aisle 5, on your right. Follow me, I'll show you.", c:true},
+  {t:"I'm not sure, ask someone else.", c:false},
+  {t:"We don't have a paint section.", c:false},
+];
+const a5q2opts = [
+  {t:"That's not my department.", c:false},
+  {t:"Waterproof sealant? That's right here — let me show you our sanitary silicone range.", c:true},
+  {t:"It's near the taps, I think.", c:false},
+  {t:"Buy epoxy grout instead.", c:false},
+];
+let a5sel = {q1:null, q2:null};
+
+// ACT6 – Price
+const a6q1opts = [
+  {t:"'It's twenty-four euros ninety per square metre.'", c:true},
+  {t:"'It costs 24,90 per meter.'", c:false},
+  {t:"'Twenty four and ninety cents.'", c:false},
+  {t:"'It's twenty-four comma ninety.'", c:false},
+];
+const a6q2opts = [
+  {t:"No, prices are fixed.", c:false},
+  {t:"I'm not sure, let me check.", c:false},
+  {t:"Yes! For orders over 20m², we offer a 5% discount. Let me calculate your total.", c:true},
+  {t:"You should buy less then.", c:false},
+];
+let a6sel = {q1:null, q2:null};
+
+// ACT7 – Ordering
+const order7Steps = [
+  {id:1, text:"Clean and prepare the floor surface"},
+  {id:2, text:"Apply tile adhesive with a notched trowel"},
+  {id:3, text:"Lay the tiles and use spacers to keep joints even"},
+  {id:4, text:"Check the level with a spirit level"},
+  {id:5, text:"Leave to dry for 24 hours"},
+  {id:6, text:"Apply grout between the tiles"},
+  {id:7, text:"Wipe off excess grout with a damp sponge"},
+];
+const correctOrder7 = [1,2,3,4,5,6,7];
+let currentOrder7 = [];
+
+// ACT8 – Dialogue
+const a8q1opts = [
+  {t:"OK, which colour do you want?", c:false, fb:"Trop brusque — manque de découverte du besoin."},
+  {t:"Great! Since the walls are dark, I recommend applying a primer first for better coverage.", c:true, fb:"Parfait ! Conseil technique pertinent (sous-couche sur mur foncé)."},
+  {t:"Dark green is a nice colour, keep it.", c:false, fb:"Tu n'aides pas le client dans son projet."},
+  {t:"You'll need to call a professional painter.", c:false, fb:"Un vendeur conseil doit rassurer et guider."},
+];
+const a8q2opts = [
+  {t:"One coat is enough.", c:false, fb:"Faux sur un mur foncé — au moins 2 couches sont nécessaires."},
+  {t:"It depends on the weather.", c:false, fb:"Non pertinent pour une peinture intérieure."},
+  {t:"With the primer and this paint, you'll need two coats. Drying time is about 2 hours between coats.", c:true, fb:"Excellent ! Information technique précise et professionnelle."},
+  {t:"Just use a lot of paint.", c:false, fb:"Mauvais conseil — il faut respecter le nombre de couches."},
+];
+let a8sel = {q1:null, q2:null};
+
+// ACT9 – True/False
+const tfData = [
+  {stmt:"When advising on tiles for a bathroom, you must always recommend slip-resistant porcelain tiles.", ans:true, exp:"Correct — for wet areas, safety (slip resistance) is essential."},
+  {stmt:"A customer always needs to buy exactly the same number of m² as their room size.", ans:false, exp:"False — always add 10% for cuts and waste."},
+  {stmt:"PTFE tape is used to seal pipe thread joints in plumbing.", ans:true, exp:"Correct — PTFE (Teflon) tape is standard for sealing threads."},
+  {stmt:"Gloss finish paint is the best choice for all rooms.", ans:false, exp:"False — matte or satin is often better for living spaces."},
+];
+let tfSel = {};
+
+// ACT10 – Full scenario
+const a10q1opts = [
+  {t:"Gloss paint and any floor tiles.", c:false, fb:"Tu n'as pas tenu compte du profil client (enfants, budget)."},
+  {t:"Slip-resistant porcelain tiles (5.5m²), washable satin paint, tile adhesive and epoxy anti-mould grout.", c:true, fb:"Excellent ! Tu adaptes le conseil au profil : sécurité (antidérapant), confort (lessivable), et tu calcules les quantités."},
+  {t:"The most expensive tiles and premium paint regardless of budget.", c:false, fb:"Le budget est €300 — tu dois respecter la contrainte financière."},
+  {t:"Vinyl flooring because it's cheaper.", c:false, fb:"Pas dans le cadre d'une demande de carrelage — tu dois répondre au besoin exprimé."},
+];
+const a10q2opts = [
+  {t:"Let me show them the cashier.", c:false, fb:"Pas de conclusion — manque d'accompagnement."},
+  {t:"Shall I calculate the total for you, including tiles, adhesive, grout and paint? And would you also need a tile cutter?", c:true, fb:"Parfait closing ! Calcul personnalisé + cross-sell pertinent."},
+  {t:"You can search online for a better price.", c:false, fb:"Inconcevable pour un vendeur conseil !"},
+  {t:"Come back when you have more budget.", c:false, fb:"Mauvaise attitude commerciale — €300 est suffisant pour ce projet."},
+];
+let a10sel = {q1:null, q2:null};
+
+// ═══════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════
+
+function startEval() {
+  const n = document.getElementById('inp-name').value.trim();
+  const c = document.getElementById('inp-class').value.trim();
+  if (!n) { document.getElementById('inp-name').focus(); document.getElementById('inp-name').style.borderColor='var(--error)'; return; }
+  if (!c) { document.getElementById('inp-class').focus(); document.getElementById('inp-class').style.borderColor='var(--error)'; return; }
+  studentName = n; studentClass = c;
+  document.getElementById('splash').style.display = 'none';
+  document.getElementById('main-header').style.display = 'flex';
+  document.getElementById('main-content').style.display = 'block';
+  document.getElementById('hd-student').textContent = n + ' · ' + c;
+
+  buildMatch1();
+  buildQCM('a2q1', a2q1opts, (v)=>{ a2sel.q1 = v; updateSlot8(); });
+  buildQCM('a2q2', a2q2opts, (v)=>{ a2sel.q2 = v; });
+  buildQCM('a4q1', a4q1opts, (v)=>{ a4sel.q1 = v; });
+  buildQCM('a4q2', a4q2opts, (v)=>{ a4sel.q2 = v; });
+  buildQCM('a5q1', a5q1opts, (v)=>{ a5sel.q1 = v; });
+  buildQCM('a5q2', a5q2opts, (v)=>{ a5sel.q2 = v; });
+  buildQCM('a6q1', a6q1opts, (v)=>{ a6sel.q1 = v; });
+  buildQCM('a6q2', a6q2opts, (v)=>{ a6sel.q2 = v; });
+  buildQCM('a8q1', a8q1opts, (v)=>{ a8sel.q1 = v; updateDlg8Slot1(v); });
+  buildQCM('a8q2', a8q2opts, (v)=>{ a8sel.q2 = v; updateDlg8Slot2(v); });
+  buildQCM('a10q1', a10q1opts, (v)=>{ a10sel.q1 = v; });
+  buildQCM('a10q2', a10q2opts, (v)=>{ a10sel.q2 = v; });
+  buildTF();
+  buildOrder7();
+  updateProgress();
+}
+
+// ─── QCM builder ────────────────────────────────────────
+function buildQCM(containerId, opts, onSelect) {
+  const letters = ['A','B','C','D'];
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+  opts.forEach((o, i) => {
+    const div = document.createElement('div');
+    div.className = 'opt';
+    div.dataset.idx = i;
+    div.innerHTML = `<span class="opt-letter">${letters[i]}</span> ${o.t}`;
+    div.onclick = function() {
+      el.querySelectorAll('.opt').forEach(d => d.classList.remove('selected'));
+      this.classList.add('selected');
+      onSelect(i);
+    };
+    el.appendChild(div);
+  });
+}
+
+// ─── MATCH builder ───────────────────────────────────────
+function buildMatch1() {
+  const enCol = document.getElementById('match1-en');
+  const frCol = document.getElementById('match1-fr');
+  enCol.innerHTML = ''; frCol.innerHTML = '';
+
+  // Shuffle fr
+  const frShuffled = [...match1Data].sort(()=>Math.random()-0.5);
+
+  match1Data.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'match-item';
+    div.textContent = item.en;
+    div.dataset.val = item.en;
+    div.dataset.side = 'en';
+    div.onclick = () => matchClick('en', item.en, div);
+    enCol.appendChild(div);
+  });
+  frShuffled.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'match-item';
+    div.textContent = item.fr;
+    div.dataset.val = item.fr;
+    div.dataset.side = 'fr';
+    div.onclick = () => matchClick('fr', item.fr, div);
+    frCol.appendChild(div);
+  });
+}
+
+function matchClick(side, val, el) {
+  if (el.classList.contains('matched')) return;
+  // Deselect same side
+  document.querySelectorAll(`#match1-${side} .match-item.selected`).forEach(d => d.classList.remove('selected'));
+  el.classList.add('selected');
+  match1Sel[side] = {val, el};
+
+  if (match1Sel.en && match1Sel.fr) {
+    const enVal = match1Sel.en.val;
+    const frVal = match1Sel.fr.val;
+    const correct = match1Data.find(d => d.en === enVal && d.fr === frVal);
+    if (correct) {
+      match1Sel.en.el.classList.replace('selected','matched');
+      match1Sel.fr.el.classList.replace('selected','matched');
+      match1Done[enVal] = true;
+    } else {
+      const ee = match1Sel.en.el, fe = match1Sel.fr.el;
+      ee.classList.add('wrong-flash'); fe.classList.add('wrong-flash');
+      setTimeout(()=>{ ee.classList.remove('selected','wrong-flash'); fe.classList.remove('selected','wrong-flash'); }, 600);
+    }
+    match1Sel = {en:null, fr:null};
+  }
+}
+
+// ─── True/False builder ─────────────────────────────────
+function buildTF() {
+  const c = document.getElementById('tf-container');
+  c.innerHTML = '';
+  tfData.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.style.marginBottom = '1rem';
+    div.innerHTML = `
+      <div class="qnum">Statement ${i+1}</div>
+      <div style="font-size:0.9rem;margin-bottom:0.6rem">"${item.stmt}"</div>
+      <div style="display:flex;gap:0.5rem">
+        <div class="opt" style="flex:1;justify-content:center" id="tf-${i}-T" onclick="selectTF(${i},true)">✅ True</div>
+        <div class="opt" style="flex:1;justify-content:center" id="tf-${i}-F" onclick="selectTF(${i},false)">❌ False</div>
+      </div>
+      <div class="feedback-inline" id="tf-fb-${i}" style="display:none"></div>
+    `;
+    c.appendChild(div);
+  });
+}
+
+function selectTF(i, val) {
+  ['T','F'].forEach(v => document.getElementById(`tf-${i}-${v}`).classList.remove('selected'));
+  document.getElementById(`tf-${i}-${val?'T':'F'}`).classList.add('selected');
+  tfSel[i] = val;
+}
+
+// ─── Order builder ───────────────────────────────────────
+function buildOrder7() {
+  currentOrder7 = [...order7Steps].sort(()=>Math.random()-0.5);
+  renderOrder7();
+}
+
+function renderOrder7() {
+  const list = document.getElementById('order-list-7');
+  list.innerHTML = '';
+  currentOrder7.forEach((step, idx) => {
+    const div = document.createElement('div');
+    div.className = 'order-item';
+    div.dataset.idx = idx;
+    div.innerHTML = `
+      <span class="order-idx">${idx+1}</span>
+      <span style="flex:1">${step.text}</span>
+      <span style="display:flex;flex-direction:column;gap:0.1rem">
+        <button onclick="moveStep(${idx},-1)" style="background:none;border:1px solid var(--border);border-radius:4px;cursor:pointer;padding:0.15rem 0.5rem;font-size:0.75rem" ${idx===0?'disabled':''}>▲</button>
+        <button onclick="moveStep(${idx},1)" style="background:none;border:1px solid var(--border);border-radius:4px;cursor:pointer;padding:0.15rem 0.5rem;font-size:0.75rem" ${idx===currentOrder7.length-1?'disabled':''}>▼</button>
+      </span>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function moveStep(idx, dir) {
+  const newIdx = idx + dir;
+  if (newIdx < 0 || newIdx >= currentOrder7.length) return;
+  [currentOrder7[idx], currentOrder7[newIdx]] = [currentOrder7[newIdx], currentOrder7[idx]];
+  renderOrder7();
+}
+
+// ─── Dialogue slot updaters ──────────────────────────────
+function updateDlg8Slot1(idx) {
+  const slot = document.getElementById('dlg8-slot');
+  slot.textContent = a8q1opts[idx].t;
+  slot.style.fontStyle = 'normal';
+  slot.style.color = 'var(--text)';
+}
+function updateDlg8Slot2(idx) {
+  const slot = document.getElementById('dlg8-slot2');
+  slot.textContent = a8q2opts[idx].t;
+  slot.style.fontStyle = 'normal';
+  slot.style.color = 'var(--text)';
+}
+
+// ═══════════════════════════════════════════════════════
+// CHECK FUNCTIONS
+// ═══════════════════════════════════════════════════════
+
+function showResult(actId, got, max) {
+  scores[actId] = {got, max};
+  const el = document.getElementById('res-act'+actId);
+  el.classList.add('show');
+  const disp = document.getElementById('score-act'+actId+'-display');
+  disp.textContent = got + ' / ' + max;
+  disp.className = 'result-score ' + (got===max?'perfect':got>0?'partial':'zero');
+  updateGlobalScore();
+}
+
+function lockBtn(id) {
+  const btn = document.getElementById(id);
+  if (btn) { btn.disabled = true; }
+}
+
+// ACT1
+function checkMatch(n) {
+  const correct = Object.keys(match1Done).length;
+  const fb = document.getElementById('fb-match1');
+  fb.style.display = 'block';
+  // Mark remaining unmatched
+  document.querySelectorAll('#match1-en .match-item:not(.matched)').forEach(el => {
+    const enVal = el.dataset.val;
+    const frCorrect = match1Data.find(d=>d.en===enVal).fr;
+    el.style.borderColor = 'var(--error)'; el.style.color = 'var(--error)';
+  });
+  const got = Math.round(correct / match1Data.length * 2 * 10) / 10;
+  const rounded = correct === match1Data.length ? 2 : correct >= 4 ? 1 : 0;
+  fb.className = 'feedback-inline ' + (rounded===2?'ok':'ko');
+  fb.textContent = rounded===2 ? '✅ Perfect! All pairs matched.' : `${correct} / ${match1Data.length} correct pairs.`;
+  showResult(1, rounded, 2);
+  lockBtn('chk-match1');
+}
+
+// ACT2
+function checkA2() {
+  let got = 0;
+  [{opts:a2q1opts, sel:a2sel.q1, id:'a2q1'},{opts:a2q2opts, sel:a2sel.q2, id:'a2q2'}].forEach(({opts,sel,id})=>{
+    const els = document.querySelectorAll('#'+id+' .opt');
+    els.forEach((el,i)=>{ el.style.pointerEvents='none'; if(opts[i].c) el.classList.add('correct'); else if(i===sel && !opts[i].c) el.classList.add('wrong'); });
+    if (sel!==null && opts[sel].c) got++;
+  });
+  const fb = document.getElementById('fb-a2');
+  fb.style.display='block'; fb.className='feedback-inline '+(got===2?'ok':'ko');
+  fb.textContent = got===2 ? '✅ Perfect! Both correct.' : got===1 ? '⚠️ 1/2 correct.' : '❌ Both incorrect.';
+  showResult(2, got, 2); lockBtn('chk-a2');
+}
+
+// ACT3
+function checkA3() {
+  let got = 0;
+  const total = Object.keys(a3answers).length;
+  Object.entries(a3answers).forEach(([id, ans]) => {
+    const inp = document.getElementById(id);
+    const val = inp.value.trim().toLowerCase();
+    if (val === ans.toLowerCase()) { inp.className='blank-inp correct'; got++; }
+    else { inp.className='blank-inp wrong'; inp.placeholder = ans; }
+    inp.disabled = true;
+  });
+  const fb = document.getElementById('fb-a3');
+  fb.style.display='block'; fb.className='feedback-inline '+(got===total?'ok':got>=2?'ko':'ko');
+  fb.textContent = got===total ? `✅ Perfect! All ${total} correct.` : `${got} / ${total} correct. Correct answers shown above.`;
+  const pts = got >= 3 ? 2 : got >= 2 ? 1 : 0;
+  showResult(3, pts, 2); lockBtn('chk-a3');
+}
+
+// ACT4
+function checkA4() {
+  let got = 0;
+  [{opts:a4q1opts, sel:a4sel.q1, id:'a4q1'},{opts:a4q2opts, sel:a4sel.q2, id:'a4q2'}].forEach(({opts,sel,id})=>{
+    const els = document.querySelectorAll('#'+id+' .opt');
+    els.forEach((el,i)=>{ el.style.pointerEvents='none'; if(opts[i].c) el.classList.add('correct'); else if(i===sel && !opts[i].c) el.classList.add('wrong'); });
+    if (sel!==null && opts[sel].c) got++;
+  });
+  const fb = document.getElementById('fb-a4');
+  fb.style.display='block'; fb.className='feedback-inline '+(got===2?'ok':'ko');
+  const feedbacks = [];
+  if (a4sel.q1!==null) feedbacks.push(a4q1opts[a4sel.q1].fb);
+  if (a4sel.q2!==null) feedbacks.push(a4q2opts[a4sel.q2].fb);
+  fb.textContent = feedbacks.join(' | ');
+  showResult(4, got, 2); lockBtn('chk-a4');
+}
+
+// ACT5
+function checkA5() {
+  let got = 0;
+  [{opts:a5q1opts, sel:a5sel.q1, id:'a5q1'},{opts:a5q2opts, sel:a5sel.q2, id:'a5q2'}].forEach(({opts,sel,id})=>{
+    const els = document.querySelectorAll('#'+id+' .opt');
+    els.forEach((el,i)=>{ el.style.pointerEvents='none'; if(opts[i].c) el.classList.add('correct'); else if(i===sel && !opts[i].c) el.classList.add('wrong'); });
+    if (sel!==null && opts[sel].c) got++;
+  });
+  const fb = document.getElementById('fb-a5');
+  fb.style.display='block'; fb.className='feedback-inline '+(got===2?'ok':'ko');
+  fb.textContent = got===2 ? '✅ Excellent! You guided the customer perfectly.' : `${got}/2 correct.`;
+  showResult(5, got, 2); lockBtn('chk-a5');
+}
+
+// ACT6
+function checkA6() {
+  let got = 0;
+  [{opts:a6q1opts, sel:a6sel.q1, id:'a6q1'},{opts:a6q2opts, sel:a6sel.q2, id:'a6q2'}].forEach(({opts,sel,id})=>{
+    const els = document.querySelectorAll('#'+id+' .opt');
+    els.forEach((el,i)=>{ el.style.pointerEvents='none'; if(opts[i].c) el.classList.add('correct'); else if(i===sel && !opts[i].c) el.classList.add('wrong'); });
+    if (sel!==null && opts[sel].c) got++;
+  });
+  const fb = document.getElementById('fb-a6');
+  fb.style.display='block'; fb.className='feedback-inline '+(got===2?'ok':'ko');
+  fb.textContent = got===2 ? '✅ Correct price announcement!' : `${got}/2 correct. For prices in English: say the euros, then "point" for decimals (e.g. "twenty-four ninety").`;
+  showResult(6, got, 2); lockBtn('chk-a6');
+}
+
+// ACT7
+function checkA7() {
+  const userOrder = currentOrder7.map(s=>s.id);
+  let got = 0;
+  userOrder.forEach((id,i)=>{ if(id === correctOrder7[i]) got++; });
+  const pts = got >= 6 ? 2 : got >= 4 ? 1 : 0;
+  const fb = document.getElementById('fb-a7');
+  fb.style.display='block'; fb.className='feedback-inline '+(pts===2?'ok':pts===1?'ko':'ko');
+  fb.textContent = pts===2 ? '✅ Correct order! Well done.' : `${got}/7 steps in the right position. Correct order: 1-Clean surface, 2-Apply adhesive, 3-Lay tiles with spacers, 4-Check level, 5-Leave to dry, 6-Apply grout, 7-Wipe excess.`;
+  showResult(7, pts, 2); lockBtn('chk-a7');
+  document.querySelectorAll('#order-list-7 button').forEach(b=>b.disabled=true);
+}
+
+// ACT8
+function checkA8() {
+  let got = 0;
+  [{opts:a8q1opts, sel:a8sel.q1, id:'a8q1'},{opts:a8q2opts, sel:a8sel.q2, id:'a8q2'}].forEach(({opts,sel,id})=>{
+    const els = document.querySelectorAll('#'+id+' .opt');
+    els.forEach((el,i)=>{ el.style.pointerEvents='none'; if(opts[i].c) el.classList.add('correct'); else if(i===sel && !opts[i].c) el.classList.add('wrong'); });
+    if (sel!==null && opts[sel].c) got++;
+  });
+  const fb = document.getElementById('fb-a8');
+  fb.style.display='block'; fb.className='feedback-inline '+(got===2?'ok':'ko');
+  const feedbacks = [];
+  if (a8sel.q1!==null) feedbacks.push(a8q1opts[a8sel.q1].fb);
+  if (a8sel.q2!==null) feedbacks.push(a8q2opts[a8sel.q2].fb);
+  fb.textContent = feedbacks.join(' | ');
+  showResult(8, got, 2); lockBtn('chk-a8');
+}
+
+// ACT9
+function checkA9() {
+  let got = 0;
+  tfData.forEach((item, i) => {
+    const userAns = tfSel[i];
+    const fb = document.getElementById(`tf-fb-${i}`);
+    fb.style.display='block';
+    const tEl = document.getElementById(`tf-${i}-T`);
+    const fEl = document.getElementById(`tf-${i}-F`);
+    tEl.style.pointerEvents='none'; fEl.style.pointerEvents='none';
+    if (userAns === item.ans) {
+      got++;
+      fb.className='feedback-inline ok';
+      fb.textContent = '✅ Correct! ' + item.exp;
+      (item.ans ? tEl : fEl).classList.add('correct');
+    } else {
+      fb.className='feedback-inline ko';
+      fb.textContent = '❌ ' + item.exp;
+      if (userAns !== undefined) (userAns ? tEl : fEl).classList.add('wrong');
+      (item.ans ? tEl : fEl).classList.add('correct');
+    }
+  });
+  const pts = got >= 4 ? 2 : got >= 2 ? 1 : 0;
+  const fb = document.getElementById('fb-a9');
+  fb.style.display='block'; fb.className='feedback-inline '+(pts===2?'ok':'ko');
+  fb.textContent = `${got} / ${tfData.length} correct.`;
+  showResult(9, pts, 2); lockBtn('chk-a9');
+}
+
+// ACT10
+function checkA10() {
+  let got = 0;
+  [{opts:a10q1opts, sel:a10sel.q1, id:'a10q1'},{opts:a10q2opts, sel:a10sel.q2, id:'a10q2'}].forEach(({opts,sel,id})=>{
+    const els = document.querySelectorAll('#'+id+' .opt');
+    els.forEach((el,i)=>{ el.style.pointerEvents='none'; if(opts[i].c) el.classList.add('correct'); else if(i===sel && !opts[i].c) el.classList.add('wrong'); });
+    if (sel!==null && opts[sel].c) got++;
+  });
+  const fb = document.getElementById('fb-a10');
+  fb.style.display='block'; fb.className='feedback-inline '+(got===2?'ok':'ko');
+  const feedbacks = [];
+  if (a10sel.q1!==null) feedbacks.push(a10q1opts[a10sel.q1].fb);
+  if (a10sel.q2!==null) feedbacks.push(a10q2opts[a10sel.q2].fb);
+  fb.textContent = feedbacks.join(' | ');
+  showResult(10, got, 2); lockBtn('chk-a10');
+}
+
+// ═══════════════════════════════════════════════════════
+// SCORING & PROGRESS
+// ═══════════════════════════════════════════════════════
+
+function updateGlobalScore() {
+  let total = 0;
+  Object.values(scores).forEach(s => total += s.got);
+  document.getElementById('hd-score').textContent = total + ' / 20';
+  const done = Object.keys(scores).length;
+  document.getElementById('global-fill').style.width = (done/10*100) + '%';
+}
+
+function updateProgress() {
+  document.getElementById('global-fill').style.width = '0%';
+}
+
+// ═══════════════════════════════════════════════════════
+// FINAL SUBMIT
+// ═══════════════════════════════════════════════════════
+
+function finalSubmit() {
+  // Auto-check any unchecked
+  const checks = [
+    ()=>{ if(!scores[1]) checkMatch(1); },
+    ()=>{ if(!scores[2]) checkA2(); },
+    ()=>{ if(!scores[3]) checkA3(); },
+    ()=>{ if(!scores[4]) checkA4(); },
+    ()=>{ if(!scores[5]) checkA5(); },
+    ()=>{ if(!scores[6]) checkA6(); },
+    ()=>{ if(!scores[7]) checkA7(); },
+    ()=>{ if(!scores[8]) checkA8(); },
+    ()=>{ if(!scores[9]) checkA9(); },
+    ()=>{ if(!scores[10]) checkA10(); },
+  ];
+  checks.forEach(fn => fn());
+
+  let total = 0;
+  Object.values(scores).forEach(s => total += s.got);
+
+  const panel = document.getElementById('results-panel');
+  panel.style.display = 'block';
+  document.getElementById('res-name').textContent = studentName;
+  document.getElementById('res-class').textContent = studentClass;
+  document.getElementById('res-grade').textContent = total;
+  document.getElementById('hd-score').textContent = total + ' / 20';
+
+  const pct = total / 20;
+  let mention = '', mClass = '';
+  if (pct >= 0.9) { mention = '🏆 Très Bien'; mClass='TB'; }
+  else if (pct >= 0.75) { mention = '👍 Bien'; mClass='B'; }
+  else if (pct >= 0.6) { mention = '✅ Assez Bien'; mClass='AB'; }
+  else { mention = '📚 À consolider'; mClass='P'; }
+  const mEl = document.getElementById('res-mention');
+  mEl.textContent = mention; mEl.className = 'res-mention ' + mClass;
+
+  const actLabels = [
+    {n:'01', label:'Vocabulary Matching', comp:'Vocabulaire DIY'},
+    {n:'02', label:'Reading Comprehension', comp:'Compréhension'},
+    {n:'03', label:'Fill in the Blanks – DIY', comp:'Vocabulaire DIY'},
+    {n:'04', label:'Responding to a Customer', comp:'Réponse client'},
+    {n:'05', label:'Store Orientation', comp:'Orientation magasin'},
+    {n:'06', label:'Price Announcement', comp:'Annonce du prix'},
+    {n:'07', label:'DIY Step Ordering', comp:'Connaissance DIY'},
+    {n:'08', label:'Dialogue Completion', comp:'Expression orale'},
+    {n:'09', label:'True or False', comp:'Compréhension technique'},
+    {n:'10', label:'Full Sales Scenario', comp:'Scénario complet'},
+  ];
+
+  const tbody = document.getElementById('res-tbody');
+  tbody.innerHTML = '';
+  actLabels.forEach((a, i) => {
+    const s = scores[i+1] || {got:0, max:2};
+    const pillClass = s.got===2?'ok':s.got===1?'mid':'ko';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong>${a.n}</strong> · ${a.label}</td>
+      <td style="color:var(--muted)">${a.comp}</td>
+      <td><span class="pill ${pillClass}">${s.got} / ${s.max}</span></td>
+      <td>${s.got===s.max?'✅':s.got>0?'⚠️':'❌'}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  document.getElementById('submit-btn').disabled = true;
+  panel.scrollIntoView({behavior:'smooth'});
+}
+
+// ═══════════════════════════════════════════════════════
+// EXPORT
+// ═══════════════════════════════════════════════════════
+
+function exportCSV() {
+  let total = 0;
+  Object.values(scores).forEach(s => total += s.got);
+  const date = new Date().toLocaleDateString('fr-FR');
+  let csv = 'Nom,Classe,Date,Total/20,Act01,Act02,Act03,Act04,Act05,Act06,Act07,Act08,Act09,Act10\n';
+  const row = [
+    `"${studentName}"`, `"${studentClass}"`, date, total
+  ];
+  for (let i = 1; i <= 10; i++) {
+    row.push((scores[i]||{got:0}).got);
+  }
+  csv += row.join(',') + '\n';
+  const blob = new Blob([csv], {type:'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `DNL_${studentName.replace(/ /g,'_')}_${date.replace(/\//g,'-')}.csv`;
+  a.click();
+}
+
+function copyResult() {
+  let total = 0;
+  Object.values(scores).forEach(s => total += s.got);
+  const date = new Date().toLocaleDateString('fr-FR');
+  const lines = [
+    `📋 DNL Anglais CSVCPTH — Résultat`,
+    `👤 Élève : ${studentName}`,
+    `🏫 Classe : ${studentClass}`,
+    `📅 Date : ${date}`,
+    `🏆 Note finale : ${total} / 20`,
+    `---`
+  ];
+  const actLabels = ['Vocabulary Matching','Reading Comprehension','Fill in Blanks','Customer Response','Store Orientation','Price Announcement','DIY Ordering','Dialogue Completion','True or False','Full Scenario'];
+  actLabels.forEach((l,i) => {
+    const s = scores[i+1]||{got:0,max:2};
+    lines.push(`${String(i+1).padStart(2,'0')} · ${l} : ${s.got}/${s.max}`);
+  });
+  navigator.clipboard.writeText(lines.join('\n')).then(()=>{
+    const c = document.getElementById('copy-confirm');
+    c.style.display='block';
+    setTimeout(()=>c.style.display='none', 2500);
+  });
+}
+</script>
+</body>
+</html>
